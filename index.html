@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Me Perdoa 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("minhafoto.jpg") no-repeat center center;
+    background-size: contain; /* FOTO INTEIRA */
+    background-color: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 600px;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 32px;
+    text-shadow: 0 0 15px rgba(0,0,0,0.8);
+}
+
+p {
+    font-size: 18px;
+    color: white;
+    text-shadow: 0 0 10px rgba(0,0,0,0.9);
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 20px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e63956;
+    transform: scale(1.1);
+}
+
+#mensagemFinal {
+    display: none;
+    margin-top: 20px;
+    font-weight: bold;
+    color: white;
+    font-size: 20px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.9);
+}
+
+/* Corações */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    animation: subir 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Oi, Bibi Meu Amor 🤍</h1>
+
+    <p>
+        Me perdoa por discordar de voce …
+        Voce sempre vai ter razão, voce é a bibi porra, a dona da porra toda, a mais mais do mundo
+    </p>
+
+    <p>
+        Nao quero ter Razão com nada, Nao quero te ver com raiva.
+        Eu só quero te ver bem, Voce Distante é a mesma coisa que 5 tiros no peito.
+    </p>
+
+    <button onclick="irParaVideo()">Você me perdoa? 🥺</button>
+
+    <div id="mensagemFinal">
+        Obrigado por me Perdoar... 🤍  
+        Você é muito importante pra mim 💖
+    </div>
+</div>
+
+<script>
+function irParaVideo() {
+    document.getElementById("mensagemFinal").style.display = "block";
+
+    setTimeout(function() {
+        window.open("https://www.youtube.com/watch?v=iojYDSjKK00", "_blank");
+    }, 2500); // espera 2,5 segundos antes de abrir
+}
+
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>
